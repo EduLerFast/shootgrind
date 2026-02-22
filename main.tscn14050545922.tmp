@@ -1,0 +1,149 @@
+[gd_scene load_steps=24 format=3 uid="uid://d3wqujfjwhs22"]
+
+[ext_resource type="Texture2D" uid="uid://cbscqb66rkven" path="res://Captura de tela 2026-01-08 194951.png" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://oh342q3v1prl" path="res://character_body_3d.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dtnhyls8g80qx" path="res://camera_3d.gd" id="2_0xm2m"]
+[ext_resource type="ArrayMesh" uid="uid://c8rs5lud0xb1a" path="res://store.obj" id="3_kek77"]
+[ext_resource type="ArrayMesh" uid="uid://dcrrm0qd4t675" path="res://duck.obj" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cqblf16216nm3" path="res://Captura de tela 2026-01-08 195358.png" id="4_7mycd"]
+[ext_resource type="ArrayMesh" uid="uid://bbyaascat8ti2" path="res://gun1.obj" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://d176luc02myy0" path="res://canvas_layer.gd" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dky8x8twq33tq" path="res://pointer.png" id="8_kek77"]
+[ext_resource type="Script" uid="uid://ca7jc0ypypdjw" path="res://Global.gd" id="10_4c57u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_texture = ExtResource("1_h2yge")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
+albedo_texture = ExtResource("1_h2yge")
+uv1_scale = Vector3(-35.305, -35.305, -35.305)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7dm0k"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ig7tw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c57u"]
+albedo_color = Color(0.9999998, 0.24523139, 0.1879347, 1)
+albedo_texture = ExtResource("4_7mycd")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0xm2m"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h2yge"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_color = Color(0.6634077, 0.6634153, 0.6634116, 1)
+albedo_texture = ExtResource("4_7mycd")
+uv1_scale = Vector3(-0.245, -0.245, -0.245)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(1, 1, 0.078431375, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7mycd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4c57u"]
+
+[sub_resource type="Theme" id="Theme_efxa6"]
+
+[sub_resource type="Environment" id="Environment_efxa6"]
+adjustment_enabled = true
+adjustment_brightness = 1.4
+
+[node name="game" type="Node3D"]
+
+[node name="floor" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(300, 0, 0, 0, 300, 0, 0, 0, 300, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_h2yge")
+material_overlay = SubResource("StandardMaterial3D_5vw27")
+mesh = SubResource("PlaneMesh_7dm0k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+shape = SubResource("WorldBoundaryShape3D_ig7tw")
+
+[node name="Store" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0864663, 0.505878, -16.387114)
+material_override = SubResource("StandardMaterial3D_4c57u")
+mesh = ExtResource("3_kek77")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3384278, 0)
+script = ExtResource("1_ig7tw")
+forca_empurrao = 0.002
+forca_horizontal = 1.2
+cooldown_tiro = 1.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+mesh = SubResource("CapsuleMesh_0xm2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("CapsuleShape3D_h2yge")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46157217, 0)
+fov = 107.8
+script = ExtResource("2_0xm2m")
+
+[node name="Gun1" type="MeshInstance3D" parent="CharacterBody3D/Camera3D"]
+transform = Transform3D(-5.6824803e-09, 0, 0.13, 0, 0.13, 0, -0.13, 0, -5.6824803e-09, 0.4361929, -0.16368473, -0.39781564)
+material_override = SubResource("StandardMaterial3D_272bh")
+mesh = ExtResource("5_lquwl")
+skeleton = NodePath("../../..")
+
+[node name="duck" type="RigidBody3D" parent="." groups=["atingivel"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7265282, 3.4356313, 0)
+angular_damp = 5.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="duck"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.13299924, 0)
+material_override = SubResource("StandardMaterial3D_lquwl")
+mesh = ExtResource("4_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="duck"]
+transform = Transform3D(1.205, 0, 0, 0, 1.205, 0, 0, 0, 1.205, 0, 0.25199044, 0.04053819)
+shape = SubResource("SphereShape3D_7mycd")
+
+[node name="duck2" type="RigidBody3D" parent="." groups=["atingivel"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7265282, 4.746016, 0)
+angular_damp = 5.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="duck2"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.13299924, 0)
+material_override = SubResource("StandardMaterial3D_lquwl")
+mesh = ExtResource("4_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="duck2"]
+transform = Transform3D(1.205, 0, 0, 0, 1.205, 0, 0, 0, 1.205, 0, 0.25199044, 0.04053819)
+shape = SubResource("SphereShape3D_7mycd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("7_5vw27")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+modulate = Color(2.693491, 0, 18.892157, 1)
+material = SubResource("ShaderMaterial_4c57u")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_efxa6")
+texture = ExtResource("8_kek77")
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_efxa6")
+
+[node name="Global" type="Node" parent="."]
+script = ExtResource("10_4c57u")
